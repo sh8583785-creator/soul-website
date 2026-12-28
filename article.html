@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Read the latest SOUL story."><title>Article | SOUL</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="header"><a class="logo" href="index.html">SOUL<span>.</span></a><button class="menu" aria-label="Open menu">☰</button><nav>
+<a href="index.html">Home</a><a href="rescue.html">Animal Rescue</a><a class="active" href="articles.html">Articles</a><a href="videos.html">Videos</a><a href="business.html">Business</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+</nav></header>
+<main class="wrap"><div id="article-detail"><p class="muted">Loading article…</p></div><p><a class="btn outline" href="articles.html">← Back to articles</a></p></main>
+<footer class="footer"><a class="logo" href="index.html">SOUL<span>.</span></a><small>Stories that touch the heart.</small><small>© <span data-year></span> SOUL. All rights reserved.</small></footer>
+<script src="script.js"></script>
+<script>
+(async function(){
+ const target=document.getElementById('article-detail');
+ const slug=new URLSearchParams(location.search).get('slug');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const res=await fetch('content/articles.json');if(!res.ok)throw new Error();
+  const list=await res.json();const a=list.find(x=>x.slug===slug&&x.published);
+  if(!a){target.innerHTML='<h1 class="page-title">Article not found</h1><p class="muted">This article may be a draft or may have been moved.</p>';return;}
+  document.title=a.title+' | SOUL';
+  document.querySelector('meta[name="description"]').content=a.excerpt||a.title;
+  target.innerHTML=`<div class="eyebrow">${esc(a.category||'ARTICLE')} · ${esc(a.date||'')}</div><h1 class="page-title">${esc(a.title)}</h1>${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}" style="width:100%;max-height:460px;object-fit:cover;margin:18px 0 28px">`:''}<p class="muted">${esc(a.excerpt)}</p><div class="article-content" style="max-width:800px;line-height:1.9;margin-top:28px">${a.body||''}</div><p class="muted" style="margin-top:30px">SEO tags: ${esc(a.tags||'')}</p>`;
+ }catch(e){target.innerHTML='<p class="muted">Article could not be loaded. Please try again later.</p>';}
+})();
+</script>
+</body></html>
