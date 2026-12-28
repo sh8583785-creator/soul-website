@@ -15,7 +15,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  try{
   const res=await fetch('content/articles.json');if(!res.ok)throw new Error();
-  const list=await res.json();const a=list.find(x=>x.slug===slug&&x.published);
+  const data=await res.json();const list=data.articles||[];const a=list.find(x=>x.slug===slug&&x.published);
   if(!a){target.innerHTML='<h1 class="page-title">Article not found</h1><p class="muted">This article may be a draft or may have been moved.</p>';return;}
   document.title=a.title+' | SOUL';
   document.querySelector('meta[name="description"]').content=a.excerpt||a.title;

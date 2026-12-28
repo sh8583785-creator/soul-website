@@ -24,7 +24,7 @@
    const shown=articles.filter(a=>a.published && (a.title+' '+a.category+' '+a.excerpt+' '+a.tags).toLowerCase().includes(q));
    root.innerHTML=shown.length?'<div class="cards">'+shown.map(a=>`<article class="card">${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}">`:''}<div class="card-body"><div class="meta">${esc(a.category||'ARTICLE')} · ${esc(a.date||'')}</div><h3><a href="article.html?slug=${encodeURIComponent(a.slug||'')}">${esc(a.title)}</a></h3><p>${esc(a.excerpt)}</p><a class="btn outline" href="article.html?slug=${encodeURIComponent(a.slug||'')}">Read article</a></div></article>`).join('')+'</div>':'<p class="muted">No published articles found. Add an article in the SOUL content editor and turn Published on.</p>';
  }
- try{const res=await fetch('content/articles.json');if(!res.ok)throw new Error('Could not load article data');articles=await res.json();render();search.addEventListener('input',render);}
+ try{const res=await fetch('content/articles.json');if(!res.ok)throw new Error('Could not load article data');data=await res.json();articles=data.articles||[];render();search.addEventListener('input',render);}
  catch(e){root.innerHTML='<p class="muted">Articles are temporarily unavailable. Please try again later.</p>';}
 })();
 </script>

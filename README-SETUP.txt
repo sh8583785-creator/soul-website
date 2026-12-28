@@ -1,8 +1,10 @@
-SOUL Articles System setup
-1. Upload .pages.yml, articles.html, article.html and content/articles.json to the root/paths shown in this package.
-2. Keep your existing style.css, script.js and other pages. Do not delete them.
-3. Open https://app.pagescms.org and sign in with GitHub.
-4. Install/authorize the Pages CMS GitHub App for the account/repository when prompted, and select sh8583785-creator/soul-website.
-5. Pages CMS will read .pages.yml and show the Articles editor.
-6. Create an article, fill its fields, set Published to true, and save. The save commits to GitHub; GitHub Pages deploys the new version.
-Important: this CMS edits files in your public GitHub repository. Anyone can read the public website/repository, so never store passwords, private data or secrets there. Test the sample article with Published=false first.
+SOUL Articles System — corrected configuration
+Upload/replace these paths in your repository:
+- .pages.yml
+- content/articles.json
+- articles.html
+- article.html
+Keep all other existing website files unchanged.
+The JSON file is an object with an `articles` list; Pages CMS edits each list item as an article form.
+Then sign in at https://app.pagescms.org with GitHub, install/authorize Pages CMS for your GitHub account, and select sh8583785-creator/soul-website.
+This is a public repository, so all committed content and images are public. Do not put passwords or private information in it.
