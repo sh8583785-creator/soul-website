@@ -1,11 +1,5 @@
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-toggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(open));
-});
-document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-}));
-document.getElementById('year').textContent = new Date().getFullYear();
+const menuButton=document.querySelector('.menu');const nav=document.querySelector('nav');if(menuButton){menuButton.addEventListener('click',()=>nav.classList.toggle('open'));}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+const search=document.querySelector('[data-search]');if(search){search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('[data-searchable]').forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q);});});}
+const contactForm=document.querySelector('[data-contact]');if(contactForm){contactForm.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(contactForm);const subject=encodeURIComponent('Message from SOUL website');const body=encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`);window.location.href=`mailto:hello@example.com?subject=${subject}&body=${body}`;});}
